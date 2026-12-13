@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Jean Paul Zeddy\'s Game</string>
+    <string name="share_apk_chooser_title">Share Jean Paul Zeddy\'s Game via Bluetooth or Xender</string>
+    <string name="share_apk_error">Unable to prepare the APK file for sharing on this device.</string>
+    <string name="backup_export_success">Progress backup saved successfully!</string>
+    <string name="backup_export_error">Could not save progress backup file.</string>
+    <string name="backup_import_success">Restored progress for %1$d games!</string>
+    <string name="backup_import_error">Invalid or unreadable backup file.</string>
+</resources>

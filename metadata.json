@@ -1,0 +1,6 @@
+{
+  "name": "Jean Paul Zeddy's Game",
+  "description": "Offline-first Android mini-game collection with 100 endless playable puzzle, arcade, strategy, brain-training, and casual games.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
