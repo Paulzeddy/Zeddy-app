@@ -177,9 +177,9 @@ class ExampleUnitTest {
     @Test
     fun appThemesAndAutoSwitchingMusicPlaylistAreStocked() {
         assertEquals(6, com.example.ui.theme.AppThemeCatalog.presets.size)
-        assertEquals(6, com.example.ui.theme.AppThemeCatalog.presets.map { it.id }.distinct().size)
+        assertEquals(6, com.example.ui.theme.AppThemeCatalog.presets.map { it.mode }.distinct().size)
         assertEquals(6, com.example.util.ArcadeMusicPlaylist.builtInTracks.size)
-        assertTrue(com.example.util.ArcadeMusicPlaylist.onlineRadioStations.size >= 3)
+        assertTrue(com.example.util.ArcadeMusicPlaylist.onlineStations.size >= 3)
     }
 }
 
