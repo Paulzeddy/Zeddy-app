@@ -259,7 +259,7 @@ object ArcadeMusicPlaylist {
     @Synchronized
     fun skipToNextTrack() {
         if (!isEnabled) return
-        if (onlineRadioEnabled && _isStreamingOnline.value) {
+        if (onlineRadioEnabled) {
             onlineStationIndex = (onlineStationIndex + 1) % onlineStations.size
             startOnlineStreamOrFallback()
             return
@@ -285,8 +285,13 @@ object ArcadeMusicPlaylist {
     @Synchronized
     private fun startOnlineStreamOrFallback() {
         stopOnlinePlayer()
+        _isStreamingOnline.value = false
+        // Keep built-in Auto-DJ playing seamlessly while connecting so music never stalls offline
+        ensureSynthThreadRunning()
         val station = onlineStations[onlineStationIndex % onlineStations.size]
         _nowPlayingTitle.value = "Connecting: ${station.title}..."
+        val attemptToken = System.nanoTime()
+        lastStreamAttemptToken = attemptToken
         try {
             val mp = MediaPlayer().apply {
                 setAudioAttributes(
@@ -298,30 +303,56 @@ object ArcadeMusicPlaylist {
                 setDataSource(station.url)
                 setVolume(0.32f, 0.32f)
                 setOnPreparedListener { player ->
-                    if (isEnabled && onlineRadioEnabled) {
-                        _isStreamingOnline.value = true
-                        _nowPlayingTitle.value = station.title
-                        runCatching { player.start() }
-                    } else {
-                        runCatching { player.release() }
+                    synchronized(ArcadeMusicPlaylist) {
+                        if (isEnabled && onlineRadioEnabled && lastStreamAttemptToken == attemptToken) {
+                            _isStreamingOnline.value = true
+                            _nowPlayingTitle.value = station.title
+                            runCatching { player.start() }
+                        } else {
+                            runCatching { player.release() }
+                        }
+                    }
+                }
+                setOnCompletionListener {
+                    synchronized(ArcadeMusicPlaylist) {
+                        _isStreamingOnline.value = false
+                        stopOnlinePlayer()
+                        if (isEnabled) ensureSynthThreadRunning()
                     }
                 }
                 setOnErrorListener { _, _, _ ->
                     // Seamless fallback to offline Auto-DJ tracks whenever offline or unavailable!
-                    _isStreamingOnline.value = false
-                    stopOnlinePlayer()
-                    if (isEnabled) ensureSynthThreadRunning()
+                    synchronized(ArcadeMusicPlaylist) {
+                        _isStreamingOnline.value = false
+                        stopOnlinePlayer()
+                        if (isEnabled) ensureSynthThreadRunning()
+                    }
                     true
                 }
                 prepareAsync()
             }
             mediaPlayer = mp
+            Thread({
+                Thread.sleep(7000L)
+                synchronized(ArcadeMusicPlaylist) {
+                    if (lastStreamAttemptToken == attemptToken && !_isStreamingOnline.value) {
+                        stopOnlinePlayer()
+                        if (isEnabled) {
+                            _nowPlayingTitle.value = builtInTracks.getOrNull(activeTrackIndex)?.title ?: "Auto-DJ"
+                            ensureSynthThreadRunning()
+                        }
+                    }
+                }
+            }, "radio-watchdog").apply { isDaemon = true; start() }
         } catch (_: Throwable) {
             _isStreamingOnline.value = false
             stopOnlinePlayer()
             if (isEnabled) ensureSynthThreadRunning()
         }
     }
+
+    @Volatile
+    private var lastStreamAttemptToken: Long = 0L
 
     @Synchronized
     private fun stopOnlinePlayer() {

@@ -150,9 +150,10 @@ jobs:
           name: ${{ env.RELEASE_NAME }}
           body: |
             ## Jean Paul Zeddy's Game — Universal Android APK
-            - **101 Endless Offline Games** including **Dream Pitch Soccer (11v11)** with **Dream League, National FA Cup, Champions Cup, World Nations Cup**, 20-star Transfer Market, OVR training, and Goal & Trophy Lift Celebrations!
-            - **100% Standalone Single APK** — works on Android 7.0+ through Android 17 and newer with zero permissions and 100% offline play.
-            - **Smooth In-Place Updates** — auto-incrementing version codes + lossless database migrations preserve all saved high scores, coins, squads, and trophies without uninstalling older versions (when signed with your permanent `RELEASE_KEYSTORE_BASE64` GitHub Secret).
+            - **105 Endless Offline Games** including **Dream Pitch Soccer (11v11)** with **Dream League, National FA Cup, Champions Cup, World Nations Cup**, **76 World Stars & Legends**, **Custom Kit & Crest Studio**, **Direct Free Kicks**, **5-Sub Fatigue Management**, **Trophy Room & Golden Boot Stats**, Referee, and Live Commentator!
+            - **6 Curated App Themes**, **Auto-Switching Music Playlist DJ** (built-in offline tracks + optional free SomaFM online radio), and **One-Tap Portrait/Landscape Rotation** across games!
+            - **100% Standalone Single APK** — works on Android 7.0+ through Android 16+ with full offline gameplay.
+            - **Smooth In-Place Updates** — auto-incrementing version codes + lossless database migrations preserve all saved high scores, coins, squads, kits, and trophies without uninstalling older versions.
             - **Xender & Bluetooth Ready** — share directly from **Settings → Share APK via Bluetooth / Xender** inside the app.
 
             ### How to Install or Update

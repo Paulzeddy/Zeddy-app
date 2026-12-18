@@ -17,6 +17,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -454,6 +455,7 @@ fun DreamSoccerGame(runtime: GameRuntime) {
                                     contentDescription = "Toggle commentator voice",
                                     tint = if (career.commentaryVoiceEnabled) CatStrategyGold else Color.White.copy(alpha = 0.4f),
                                     modifier = Modifier
+                                        .minimumInteractiveComponentSize()
                                         .size(16.dp)
                                         .clickable {
                                             saveCareer(career.copy(commentaryVoiceEnabled = !career.commentaryVoiceEnabled))
@@ -880,7 +882,9 @@ fun DreamSoccerGame(runtime: GameRuntime) {
                                             shape = RoundedCornerShape(8.dp),
                                             color = CatPuzzleCyan.copy(alpha = 0.2f),
                                             border = BorderStroke(1.dp, CatPuzzleCyan),
-                                            modifier = Modifier.testTag("soccer_btn_sub")
+                                            modifier = Modifier
+                                                .minimumInteractiveComponentSize()
+                                                .testTag("soccer_btn_sub")
                                         ) {
                                             Text("SUB ($subsRemaining)", fontSize = 9.sp, fontWeight = FontWeight.ExtraBold, color = CatPuzzleCyan, modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp))
                                         }
@@ -979,7 +983,9 @@ fun DreamSoccerGame(runtime: GameRuntime) {
                                                 shape = RoundedCornerShape(8.dp),
                                                 color = CatPuzzleCyan.copy(alpha = 0.2f),
                                                 border = BorderStroke(1.dp, CatPuzzleCyan),
-                                                modifier = Modifier.testTag("soccer_btn_sub")
+                                                modifier = Modifier
+                                                    .minimumInteractiveComponentSize()
+                                                    .testTag("soccer_btn_sub")
                                             ) {
                                                 Text("SUB ($subsRemaining)", fontSize = 9.sp, fontWeight = FontWeight.ExtraBold, color = CatPuzzleCyan, modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp))
                                             }

@@ -612,7 +612,7 @@ fun SettingsScreen(
                     Column {
                         Text("100% Offline & Universal APK", style = MaterialTheme.typography.titleSmall)
                         Text(
-                            "All 105 endless games—including Dream Pitch Soccer (with Referee & Live Commentator), Basketball, 8-Ball Pool, Air Hockey, Penalty Duel, Arcade Shop & Family Leaderboard—work offline with zero permissions required.",
+                            "All 105 endless games—including Dream Pitch Soccer (with Referee, Live Commentator, 76 Stars, Kit Designer, Free Kicks & Subs), Basketball, 8-Ball Pool, Air Hockey, Penalty Duel, Arcade Shop & Family Leaderboard—play offline anytime, with optional free online radio when connected.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
